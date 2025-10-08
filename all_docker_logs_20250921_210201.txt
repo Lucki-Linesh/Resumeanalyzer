@@ -1,0 +1,1499 @@
+📊 GUIDORA PLATFORM DOCKER LOGS ANALYSIS
+=============================================
+Generated: Sun Sep 21 09:02:01 PM IST 2025
+=============================================
+
+🐳 CONTAINER STATUS:
+===================
+time="2025-09-21T21:02:01+05:30" level=warning msg="/home/s/main/docker-compose-ultimate.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+NAME                     IMAGE                       COMMAND                  SERVICE                CREATED             STATUS                         PORTS
+guidora_ai_guidance      main-ai-guidance            "uvicorn src.main:ap…"   ai-guidance            27 minutes ago      Up 27 minutes (healthy)        0.0.0.0:5002->5002/tcp, [::]:5002->5002/tcp
+guidora_api_gateway      main-api-gateway            "docker-entrypoint.s…"   api-gateway            About an hour ago   Up About an hour (unhealthy)   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp, 4000/tcp
+guidora_career_atlas     main-career-atlas           "uvicorn src.main:ap…"   career-atlas           40 minutes ago      Up 40 minutes (healthy)        0.0.0.0:5003->5003/tcp, [::]:5003->5003/tcp
+guidora_gamification     main-gamification           "uvicorn src.main:ap…"   gamification           40 minutes ago      Up 40 minutes (healthy)        0.0.0.0:5005->5005/tcp, [::]:5005->5005/tcp
+guidora_mock_interview   main-mock-interview         "uvicorn src.main:ap…"   mock-interview         About an hour ago   Up About an hour (healthy)     0.0.0.0:5008->5008/tcp, [::]:5008->5008/tcp
+guidora_news_feeds       main-news-feeds-service     "uvicorn src.main:ap…"   news-feeds-service     About an hour ago   Up About an hour (healthy)     0.0.0.0:5010->5010/tcp, [::]:5010->5010/tcp
+guidora_notifications    main-notification-service   "uvicorn src.main:ap…"   notification-service   About an hour ago   Up About an hour (healthy)     0.0.0.0:5009->5009/tcp, [::]:5009->5009/tcp
+guidora_portfolio        main-portfolio-service      "uvicorn src.main:ap…"   portfolio-service      About an hour ago   Up About an hour (healthy)     0.0.0.0:5004->5004/tcp, [::]:5004->5004/tcp
+guidora_redis            redis:7.2-alpine            "docker-entrypoint.s…"   redis                  About an hour ago   Up About an hour (healthy)     0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+guidora_simulation       main-simulation-service     "uvicorn src.main:ap…"   simulation-service     About an hour ago   Up About an hour (healthy)     0.0.0.0:5006->5006/tcp, [::]:5006->5006/tcp
+guidora_user_service     main-user-service           "uvicorn src.main:ap…"   user-service           About an hour ago   Up About an hour (healthy)     0.0.0.0:5001->5001/tcp, [::]:5001->5001/tcp
+
+🏃 ALL RUNNING CONTAINERS:
+=========================
+CONTAINER ID   IMAGE                       COMMAND                  CREATED             STATUS                         PORTS                                                   NAMES
+9cd50a8c3c63   main-ai-guidance            "uvicorn src.main:ap…"   27 minutes ago      Up 27 minutes (healthy)        0.0.0.0:5002->5002/tcp, [::]:5002->5002/tcp             guidora_ai_guidance
+8edab57a3d29   main-gamification           "uvicorn src.main:ap…"   40 minutes ago      Up 40 minutes (healthy)        0.0.0.0:5005->5005/tcp, [::]:5005->5005/tcp             guidora_gamification
+72f2ade99a40   main-career-atlas           "uvicorn src.main:ap…"   40 minutes ago      Up 40 minutes (healthy)        0.0.0.0:5003->5003/tcp, [::]:5003->5003/tcp             guidora_career_atlas
+0651775dcb96   main-notification-service   "uvicorn src.main:ap…"   About an hour ago   Up About an hour (healthy)     0.0.0.0:5009->5009/tcp, [::]:5009->5009/tcp             guidora_notifications
+1355dd38d36d   main-portfolio-service      "uvicorn src.main:ap…"   About an hour ago   Up About an hour (healthy)     0.0.0.0:5004->5004/tcp, [::]:5004->5004/tcp             guidora_portfolio
+874a06bb5806   main-simulation-service     "uvicorn src.main:ap…"   About an hour ago   Up About an hour (healthy)     0.0.0.0:5006->5006/tcp, [::]:5006->5006/tcp             guidora_simulation
+ae8703b86588   main-mock-interview         "uvicorn src.main:ap…"   About an hour ago   Up About an hour (healthy)     0.0.0.0:5008->5008/tcp, [::]:5008->5008/tcp             guidora_mock_interview
+6563e69d4621   main-user-service           "uvicorn src.main:ap…"   About an hour ago   Up About an hour (healthy)     0.0.0.0:5001->5001/tcp, [::]:5001->5001/tcp             guidora_user_service
+2ff12bbc27a8   main-news-feeds-service     "uvicorn src.main:ap…"   About an hour ago   Up About an hour (healthy)     0.0.0.0:5010->5010/tcp, [::]:5010->5010/tcp             guidora_news_feeds
+27f6a54c162e   main-api-gateway            "docker-entrypoint.s…"   About an hour ago   Up About an hour (unhealthy)   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp, 4000/tcp   guidora_api_gateway
+e261ff09c511   redis:7.2-alpine            "docker-entrypoint.s…"   About an hour ago   Up About an hour (healthy)     0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp             guidora_redis
+
+📄 LOGS FOR: guidora_api_gateway
+=============================
+[HPM] Proxy created: /  -> http://user-service:5001
+[HPM] Proxy rewrite rule created: "^/api/users" ~> ""
+[HPM] Proxy created: /  -> http://ai-guidance:5002
+[HPM] Proxy rewrite rule created: "^/api/ai" ~> ""
+[HPM] Proxy created: /  -> http://career-atlas:5003
+[HPM] Proxy rewrite rule created: "^/api/career" ~> ""
+[HPM] Proxy created: /  -> http://portfolio-service:5004
+[HPM] Proxy rewrite rule created: "^/api/portfolio" ~> ""
+[HPM] Proxy created: /  -> http://gamification-service:5005
+[HPM] Proxy rewrite rule created: "^/api/game" ~> ""
+[HPM] Proxy created: /  -> http://simulation-service:5006
+[HPM] Proxy rewrite rule created: "^/api/simulation" ~> ""
+[HPM] Proxy created: /  -> http://mock-interview:5008
+[HPM] Proxy rewrite rule created: "^/api/interview" ~> ""
+[HPM] Proxy created: /  -> http://notification-service:5009
+[HPM] Proxy rewrite rule created: "^/api/notifications" ~> ""
+[HPM] Proxy created: /  -> http://news-feeds-service:5010
+[HPM] Proxy rewrite rule created: "^/api/news" ~> ""
+🌐 API Gateway running on port 3000
+🚀 All service routes configured
+
+
+📄 LOGS FOR: guidora_user_service
+=============================
+INFO:     172.18.0.1:35532 - "GET /profile/verify_1758467363 HTTP/1.1" 200 OK
+INFO:     172.18.0.1:35536 - "POST /activity/log HTTP/1.1" 200 OK
+INFO:     172.18.0.1:35548 - "GET /activity/user/verify_1758467363 HTTP/1.1" 200 OK
+INFO:     172.18.0.1:35558 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.18.0.1:35562 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34352 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54702 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48910 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51974 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52626 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35836 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38616 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44988 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38092 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58630 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57438 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48152 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45820 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34110 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42638 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59750 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33624 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55518 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59854 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50636 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54098 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40050 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59688 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48800 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54670 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43972 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47194 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53666 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52904 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46004 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40102 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55650 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38868 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46288 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42278 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41874 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37254 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33406 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47096 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52942 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34450 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40818 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59188 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52414 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44168 - "GET /health HTTP/1.1" 200 OK
+
+
+📄 LOGS FOR: guidora_ai_guidance
+=============================
+INFO:     172.18.0.1:50098 - "POST /linkedin/optimize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50102 - "POST /career/match HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50104 - "POST /skills/gap-analysis HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50118 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50128 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43704 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47516 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47694 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54406 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34086 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42486 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38684 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43380 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33310 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37256 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42650 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59182 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58822 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34696 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44560 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57526 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47022 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49284 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52594 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53182 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50882 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49900 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56528 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36972 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34706 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49814 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48112 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56950 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32912 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47048 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36684 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48074 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48324 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34704 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57062 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59452 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43196 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53780 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50452 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40992 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59686 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42410 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59532 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33038 - "GET /health HTTP/1.1" 200 OK
+
+
+📄 LOGS FOR: guidora_career_atlas
+=============================
+INFO:     172.18.0.1:58882 - "GET /knowledge/ai-engineer HTTP/1.1" 200 OK
+INFO:     172.18.0.1:58890 - "GET /market/analysis?role=AI+Engineer&location=Global HTTP/1.1" 200 OK
+INFO:     172.18.0.1:58904 - "GET /insights/machine-learning HTTP/1.1" 200 OK
+INFO:     172.18.0.1:58912 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.18.0.1:58914 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33902 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50206 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57116 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49998 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48466 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56480 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45398 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35474 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41292 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34014 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60218 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56762 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47472 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48794 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37148 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47594 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56294 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37758 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49380 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45018 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53368 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49534 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42802 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53272 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60194 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44956 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60636 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46114 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38590 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46430 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38654 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58208 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60926 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50178 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57972 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34090 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51456 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46386 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38320 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42616 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57616 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45588 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48280 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50820 - "GET /health HTTP/1.1" 200 OK
+
+
+📄 LOGS FOR: guidora_portfolio
+=============================
+INFO:     172.18.0.1:43326 - "POST /generate-portfolio HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43330 - "GET /templates HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43340 - "POST /export HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43348 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43352 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52904 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41402 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57846 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51228 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50018 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50400 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55496 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46042 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42234 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43592 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33288 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60972 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34312 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39906 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59370 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48628 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49468 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39306 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53920 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49054 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36094 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49584 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50656 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58006 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33408 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52036 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34726 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45996 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41356 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54852 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34400 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34414 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36802 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45904 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58084 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36216 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37750 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36108 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51412 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35730 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42308 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45836 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36524 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44686 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52178 - "GET /health HTTP/1.1" 200 OK
+
+
+📄 LOGS FOR: guidora_gamification
+=============================
+INFO:     172.18.0.1:59236 - "GET /leaderboard HTTP/1.1" 200 OK
+INFO:     172.18.0.1:59250 - "GET /leaderboard/weekly HTTP/1.1" 200 OK
+INFO:     172.18.0.1:59254 - "GET /challenges/active HTTP/1.1" 404 Not Found
+INFO:     172.18.0.1:59260 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.18.0.1:59262 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50204 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58018 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37232 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60178 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38100 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42398 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51100 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36784 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41398 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48806 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53760 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34300 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38296 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58366 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55762 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35918 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42212 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45926 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50724 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39470 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57394 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54618 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58870 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34036 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40848 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39310 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42982 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39802 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58860 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43994 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47530 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48954 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34434 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45470 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43206 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49638 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39810 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35116 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54384 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55068 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41598 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56986 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43402 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52822 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58234 - "GET /health HTTP/1.1" 200 OK
+
+
+📄 LOGS FOR: guidora_simulation
+=============================
+INFO:     127.0.0.1:60728 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.18.0.1:47122 - "POST /simulate HTTP/1.1" 200 OK
+INFO:     172.18.0.1:47132 - "POST /risk/analyze HTTP/1.1" 404 Not Found
+INFO:     172.18.0.1:47140 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.18.0.1:47150 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40036 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43220 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38188 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57220 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52754 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56262 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44772 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53266 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34572 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48470 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41570 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39056 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55972 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52964 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37308 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33010 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43322 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55388 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34474 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56534 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46748 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48268 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56616 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33770 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58018 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44862 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36022 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60746 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41000 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45764 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60556 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39172 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42934 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59730 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52946 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54694 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38342 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36376 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44508 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45602 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52032 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36140 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41118 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46510 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42060 - "GET /health HTTP/1.1" 200 OK
+
+
+📄 LOGS FOR: guidora_mock_interview
+=============================
+INFO:     172.18.0.1:52804 - "POST /questions/generate HTTP/1.1" 404 Not Found
+INFO:     172.18.0.1:52806 - "POST /session/start HTTP/1.1" 404 Not Found
+INFO:     172.18.0.1:52818 - "POST /feedback/submit HTTP/1.1" 404 Not Found
+INFO:     172.18.0.1:52822 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.18.0.1:52828 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45662 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55898 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51922 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36270 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56902 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53744 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43176 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43970 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49156 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45958 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41184 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59846 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48044 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42486 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59286 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50844 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42634 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38548 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43302 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59716 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48354 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49182 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39780 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54462 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34998 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46398 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41990 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36866 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39450 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57854 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58356 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60456 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46960 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42148 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46818 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48966 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38304 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43736 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51138 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54808 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46022 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43222 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35296 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57392 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36848 - "GET /health HTTP/1.1" 200 OK
+
+
+📄 LOGS FOR: guidora_notifications
+=============================
+INFO:     172.18.0.1:60598 - "POST /send HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.18.0.1:60602 - "GET /preferences/verify_1758467363 HTTP/1.1" 200 OK
+INFO:     172.18.0.1:60608 - "GET /history/verify_1758467363 HTTP/1.1" 200 OK
+INFO:     172.18.0.1:60614 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.18.0.1:60620 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47522 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35810 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58672 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58390 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38914 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34038 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59088 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60676 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43460 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45716 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41392 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33732 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44118 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60726 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34252 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33760 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37678 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39916 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37980 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35980 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33344 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42406 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35814 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56288 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49954 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51566 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37284 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59512 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58564 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54050 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41200 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41968 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46886 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50258 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55136 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52864 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40322 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49460 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36652 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38892 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57620 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43482 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40204 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57462 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46496 - "GET /health HTTP/1.1" 200 OK
+
+
+📄 LOGS FOR: guidora_news_feeds
+=============================
+INFO:     172.18.0.1:36006 - "GET /news/technology HTTP/1.1" 404 Not Found
+INFO:     172.18.0.1:36014 - "GET /insights/technology HTTP/1.1" 404 Not Found
+INFO:     172.18.0.1:36020 - "GET /trending HTTP/1.1" 404 Not Found
+INFO:     172.18.0.1:36036 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36038 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41896 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57122 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47874 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56440 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45774 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54456 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52792 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42776 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51582 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38488 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51508 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52294 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48218 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49128 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33810 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54236 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49472 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48024 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37828 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53666 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42648 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57088 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57996 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49144 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34476 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43570 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59760 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37766 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36370 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47818 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51180 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39020 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44546 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41774 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57892 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50694 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57154 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35362 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40460 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37162 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56196 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39486 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58752 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33002 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57460 - "GET /health HTTP/1.1" 200 OK
+
+
+📄 LOGS FOR: guidora_redis
+=============================
+1:C 21 Sep 2025 14:14:32.502 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+1:C 21 Sep 2025 14:14:32.502 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1:C 21 Sep 2025 14:14:32.502 * Redis version=7.2.10, bits=64, commit=00000000, modified=0, pid=1, just started
+1:C 21 Sep 2025 14:14:32.502 * Configuration loaded
+1:M 21 Sep 2025 14:14:32.502 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+1:M 21 Sep 2025 14:14:32.502 * monotonic clock: POSIX clock_gettime
+1:M 21 Sep 2025 14:14:32.504 * Running mode=standalone, port=6379.
+1:M 21 Sep 2025 14:14:32.504 * Server initialized
+1:M 21 Sep 2025 14:14:32.505 * Reading RDB base file on AOF loading...
+1:M 21 Sep 2025 14:14:32.505 * Loading RDB produced by version 7.2.10
+1:M 21 Sep 2025 14:14:32.505 * RDB age 6525 seconds
+1:M 21 Sep 2025 14:14:32.505 * RDB memory usage when created 0.83 Mb
+1:M 21 Sep 2025 14:14:32.505 * RDB is base AOF
+1:M 21 Sep 2025 14:14:32.505 * Done loading RDB, keys loaded: 0, keys expired: 0.
+1:M 21 Sep 2025 14:14:32.505 * DB loaded from base file appendonly.aof.1.base.rdb: 0.000 seconds
+1:M 21 Sep 2025 14:14:32.505 * DB loaded from append only file: 0.000 seconds
+1:M 21 Sep 2025 14:14:32.505 * Opening AOF incr file appendonly.aof.1.incr.aof on server start
+1:M 21 Sep 2025 14:14:32.505 * Ready to accept connections tcp
+
+
+📊 DOCKER COMPOSE LOGS (ALL SERVICES):
+======================================
+time="2025-09-21T21:02:01+05:30" level=warning msg="/home/s/main/docker-compose-ultimate.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+guidora_career_atlas  | INFO:     Started server process [1]
+guidora_career_atlas  | INFO:     Waiting for application startup.
+guidora_career_atlas  | INFO:     Application startup complete.
+guidora_career_atlas  | INFO:     Uvicorn running on http://0.0.0.0:5003 (Press CTRL+C to quit)
+guidora_career_atlas  | INFO:     127.0.0.1:34594 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas  | INFO:     127.0.0.1:53374 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas  | INFO:     172.18.0.1:38176 - "GET /knowledge-graph?domain=AI&depth=3 HTTP/1.1" 200 OK
+guidora_career_atlas  | INFO:     172.18.0.1:38178 - "POST /skills/map HTTP/1.1" 200 OK
+guidora_career_atlas  | INFO:     172.18.0.1:38188 - "GET /knowledge/ai-engineer HTTP/1.1" 200 OK
+guidora_career_atlas  | INFO:     172.18.0.1:38190 - "GET /market/analysis?role=AI+Engineer HTTP/1.1" 200 OK
+guidora_career_atlas  | INFO:     172.18.0.1:38192 - "GET /insights/machine-learning HTTP/1.1" 200 OK
+guidora_career_atlas  | INFO:     127.0.0.1:34072 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas  | INFO:     127.0.0.1:49274 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas  | INFO:     127.0.0.1:35760 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas  | INFO:     127.0.0.1:33258 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas  | INFO:     127.0.0.1:60274 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas  | INFO:     127.0.0.1:57210 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:42614 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:49104 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:39448 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:49208 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     172.18.0.1:56382 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:36928 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:55664 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:48056 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:59436 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:46360 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:52952 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:45862 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:56010 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:58104 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:48322 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:41384 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:38742 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:38726 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:57720 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     172.18.0.1:41880 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:55384 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:43318 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications  | INFO:     127.0.0.1:37294 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds     | INFO:     127.0.0.1:60344 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification   | INFO:     Started server process [1]
+guidora_gamification   | INFO:     Waiting for application startup.
+guidora_notifications  | INFO:     127.0.0.1:44260 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications  | INFO:     127.0.0.1:37280 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications  | INFO:     127.0.0.1:53422 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications  | INFO:     127.0.0.1:55172 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications  | INFO:     127.0.0.1:37798 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications  | INFO:     127.0.0.1:37820 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds     | INFO:     127.0.0.1:33440 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds     | INFO:     127.0.0.1:51140 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds     | INFO:     127.0.0.1:45986 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds     | INFO:     127.0.0.1:46126 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds     | INFO:     127.0.0.1:60154 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds     | INFO:     127.0.0.1:46410 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds     | INFO:     127.0.0.1:40498 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds     | INFO:     127.0.0.1:34834 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds     | INFO:     127.0.0.1:36780 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds     | INFO:     127.0.0.1:51428 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:46888 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:52938 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:56888 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification   | INFO:     Application startup complete.
+guidora_gamification   | INFO:     Uvicorn running on http://0.0.0.0:5005 (Press CTRL+C to quit)
+guidora_gamification   | INFO:     127.0.0.1:49400 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification   | INFO:     127.0.0.1:53532 - "GET /health HTTP/1.1" 200 OK
+guidora_api_gateway    | [HPM] Proxy created: /  -> http://user-service:5001
+guidora_gamification   | INFO:     127.0.0.1:38468 - "GET /health HTTP/1.1" 200 OK
+guidora_api_gateway    | [HPM] Proxy rewrite rule created: "^/api/users" ~> ""
+guidora_ai_guidance    | INFO:     Started server process [1]
+guidora_ai_guidance    | INFO:     Waiting for application startup.
+guidora_notifications  | INFO:     127.0.0.1:44754 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications  | INFO:     127.0.0.1:53218 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications  | INFO:     127.0.0.1:34096 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds     | INFO:     127.0.0.1:42986 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds     | INFO:     127.0.0.1:60590 - "GET /health HTTP/1.1" 200 OK
+guidora_redis          | 1:C 21 Sep 2025 14:14:32.502 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+guidora_redis          | 1:C 21 Sep 2025 14:14:32.502 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+guidora_redis          | 1:C 21 Sep 2025 14:14:32.502 * Redis version=7.2.10, bits=64, commit=00000000, modified=0, pid=1, just started
+guidora_redis           | 1:C 21 Sep 2025 14:14:32.502 * Configuration loaded
+guidora_user_service    | INFO:     127.0.0.1:39616 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:59790 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:38868 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:42192 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:57666 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:50478 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:46846 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:56960 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:43782 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:35030 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:36506 - "GET /health HTTP/1.1" 200 OK
+guidora_redis           | 1:M 21 Sep 2025 14:14:32.502 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+guidora_simulation      | INFO:     127.0.0.1:53890 - "GET /health HTTP/1.1" 200 OK
+guidora_redis           | 1:M 21 Sep 2025 14:14:32.502 * monotonic clock: POSIX clock_gettime
+guidora_gamification   | INFO:     127.0.0.1:35728 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:48142 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:38106 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:39784 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:60848 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:46316 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:40862 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:48572 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:54484 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     172.18.0.1:46798 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:39940 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds     | INFO:     127.0.0.1:59190 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:55562 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:44906 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:42184 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications  | INFO:     127.0.0.1:33198 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:33982 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:53880 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:43054 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:60192 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:60946 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:33244 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:46164 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:37988 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:39160 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:43910 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:44308 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     172.18.0.1:44338 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:50724 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:34804 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:42342 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:43610 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas   | INFO:     127.0.0.1:48832 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:48674 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:48470 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:41836 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:38098 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:50750 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:40140 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:51072 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:52788 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:53582 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     172.18.0.1:58846 - "POST /career-paths HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:37830 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     172.18.0.1:58858 - "GET /knowledge-graph?domain=AI&depth=3 HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:35610 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     172.18.0.1:58874 - "POST /skills/map HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:37158 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     172.18.0.1:58882 - "GET /knowledge/ai-engineer HTTP/1.1" 200 OK
+guidora_api_gateway    | [HPM] Proxy created: /  -> http://ai-guidance:5002
+guidora_mock_interview  | INFO:     127.0.0.1:51586 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:59950 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:37156 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:52580 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:44486 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:39264 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:57320 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:48054 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     172.18.0.1:58890 - "GET /market/analysis?role=AI+Engineer&location=Global HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:39834 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:36408 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:36512 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:41984 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:51892 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:51514 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:49674 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:56674 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     172.18.0.1:33262 - "GET / HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     172.18.0.1:33262 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+guidora_portfolio       | INFO:     127.0.0.1:59498 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:37794 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:56568 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:42342 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:55550 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:50902 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:58370 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:40762 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:53082 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:57172 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:57358 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     172.18.0.1:58904 - "GET /insights/machine-learning HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:55226 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     172.18.0.1:58912 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:57630 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:52242 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance    | INFO:     Application startup complete.
+guidora_api_gateway     | [HPM] Proxy rewrite rule created: "^/api/ai" ~> ""
+guidora_ai_guidance     | INFO:     Uvicorn running on http://0.0.0.0:5002 (Press CTRL+C to quit)
+guidora_api_gateway     | [HPM] Proxy created: /  -> http://career-atlas:5003
+guidora_ai_guidance     | INFO:     127.0.0.1:43886 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:58578 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:56168 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:53868 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:41780 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:39530 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:42980 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:33148 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     172.18.0.1:58914 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:60284 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     172.18.0.1:55392 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:47250 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:48752 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:34890 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:51622 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:57414 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:45606 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:33902 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:45944 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:53746 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:33212 - "GET /health HTTP/1.1" 200 OK
+guidora_redis           | 1:M 21 Sep 2025 14:14:32.504 * Running mode=standalone, port=6379.
+guidora_gamification    | INFO:     127.0.0.1:34558 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:40380 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:59852 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:33884 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:48182 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:47062 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:39990 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:41740 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:50634 - "GET /health HTTP/1.1" 200 OK
+guidora_api_gateway     | [HPM] Proxy rewrite rule created: "^/api/career" ~> ""
+guidora_news_feeds      | INFO:     127.0.0.1:33800 - "GET /health HTTP/1.1" 200 OK
+guidora_api_gateway     | [HPM] Proxy created: /  -> http://portfolio-service:5004
+guidora_notifications   | INFO:     127.0.0.1:36356 - "GET /health HTTP/1.1" 200 OK
+guidora_api_gateway     | [HPM] Proxy rewrite rule created: "^/api/portfolio" ~> ""
+guidora_api_gateway     | [HPM] Proxy created: /  -> http://gamification-service:5005
+guidora_api_gateway     | [HPM] Proxy rewrite rule created: "^/api/game" ~> ""
+guidora_api_gateway     | [HPM] Proxy created: /  -> http://simulation-service:5006
+guidora_api_gateway     | [HPM] Proxy rewrite rule created: "^/api/simulation" ~> ""
+guidora_api_gateway     | [HPM] Proxy created: /  -> http://mock-interview:5008
+guidora_api_gateway     | [HPM] Proxy rewrite rule created: "^/api/interview" ~> ""
+guidora_user_service    | INFO:     127.0.0.1:39566 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:58998 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:36176 - "GET /health HTTP/1.1" 200 OK
+guidora_api_gateway     | [HPM] Proxy created: /  -> http://notification-service:5009
+guidora_api_gateway     | [HPM] Proxy rewrite rule created: "^/api/notifications" ~> ""
+guidora_api_gateway     | [HPM] Proxy created: /  -> http://news-feeds-service:5010
+guidora_api_gateway     | [HPM] Proxy rewrite rule created: "^/api/news" ~> ""
+guidora_api_gateway     | 🌐 API Gateway running on port 3000
+guidora_api_gateway     | 🚀 All service routes configured
+guidora_news_feeds      | INFO:     127.0.0.1:41238 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:36832 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:50206 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:47214 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:57116 - "GET /health HTTP/1.1" 200 OK
+guidora_redis           | 1:M 21 Sep 2025 14:14:32.504 * Server initialized
+guidora_news_feeds      | INFO:     172.18.0.1:53502 - "GET /health HTTP/1.1" 200 OK
+guidora_redis           | 1:M 21 Sep 2025 14:14:32.505 * Reading RDB base file on AOF loading...
+guidora_career_atlas    | INFO:     127.0.0.1:49998 - "GET /health HTTP/1.1" 200 OK
+guidora_redis           | 1:M 21 Sep 2025 14:14:32.505 * Loading RDB produced by version 7.2.10
+guidora_career_atlas    | INFO:     127.0.0.1:48466 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:56480 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:45398 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:45248 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:41220 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:41568 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     172.18.0.1:59192 - "POST /points/award HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:58282 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     172.18.0.1:59206 - "GET /points/verify_1758467363 HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:56420 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:48242 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:40952 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:43334 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:35474 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:41292 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:34014 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:60218 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:56762 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:47472 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:48794 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:37148 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:47594 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:56294 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:37758 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:41662 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:60028 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:58974 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:40444 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:37244 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:39478 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:56560 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:49204 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:50914 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:56864 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:42690 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:59962 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:49380 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:35950 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:37140 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:45018 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:39920 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     172.18.0.1:45452 - "POST /create-persona HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:35206 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:52766 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:37970 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:46742 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:34462 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     172.18.0.1:59220 - "GET /achievements HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:53294 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     172.18.0.1:59234 - "GET /achievements/verify_1758467363 HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     172.18.0.1:59236 - "GET /leaderboard HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     172.18.0.1:59250 - "GET /leaderboard/weekly HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     172.18.0.1:59254 - "GET /challenges/active HTTP/1.1" 404 Not Found
+guidora_gamification    | INFO:     172.18.0.1:59260 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     172.18.0.1:59262 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:50204 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:58018 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:37232 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:60178 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:38100 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:42398 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:51100 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:36784 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:41398 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:48806 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:53760 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:34300 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:38296 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:58366 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:55762 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:35918 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:42212 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:45926 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:50724 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:39470 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:35782 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:52530 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:50790 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:33054 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     172.18.0.1:34958 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:37622 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:34448 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:53628 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:34970 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:60130 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:55058 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:37898 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:59884 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:54556 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     172.18.0.1:35992 - "GET /feed/verify_1758467363 HTTP/1.1" 404 Not Found
+guidora_news_feeds      | INFO:     172.18.0.1:36000 - "GET /news/career HTTP/1.1" 404 Not Found
+guidora_news_feeds      | INFO:     172.18.0.1:36006 - "GET /news/technology HTTP/1.1" 404 Not Found
+guidora_news_feeds      | INFO:     172.18.0.1:36014 - "GET /insights/technology HTTP/1.1" 404 Not Found
+guidora_news_feeds      | INFO:     172.18.0.1:36020 - "GET /trending HTTP/1.1" 404 Not Found
+guidora_notifications   | INFO:     172.18.0.1:48530 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:57394 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:54618 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     172.18.0.1:45464 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:54656 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:45494 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     172.18.0.1:37076 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:54574 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:40762 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:47952 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:58918 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:34884 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:59924 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:42186 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:54604 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:57144 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     172.18.0.1:35524 - "POST /register HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     172.18.0.1:35532 - "GET /profile/verify_1758467363 HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:36614 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:51244 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:51024 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:57374 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:47018 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:46116 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:54562 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:51476 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:51422 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:41642 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:41078 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:40278 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:49640 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:55148 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:36684 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:44260 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:36186 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:47578 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:53146 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:54536 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:38808 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:49894 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:39984 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:53368 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:49534 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:42802 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:53272 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:60194 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:44956 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:60636 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:46114 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:38590 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:46430 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:38654 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:58208 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:60926 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:52232 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:38982 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:37602 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:39754 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     172.18.0.1:47172 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:56086 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:39480 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:51012 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:46280 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:42042 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:55022 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:46122 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:50188 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:45948 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:48216 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:40780 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:59724 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:54088 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:39566 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:58870 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:34036 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:40848 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:39310 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:42982 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:39802 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:58860 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:43994 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:47530 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:48954 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:34434 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:45470 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:40066 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:43206 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:52356 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:49638 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:55136 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:59284 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:39348 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     172.18.0.1:41510 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:48484 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:35524 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:34418 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:50880 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:51238 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:39810 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:35116 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:54384 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:55068 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:41598 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:56986 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:43402 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:52822 - "GET /health HTTP/1.1" 200 OK
+guidora_gamification    | INFO:     127.0.0.1:58234 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:50316 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:46876 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     172.18.0.1:36036 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:46972 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:37292 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:34218 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     172.18.0.1:38696 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     172.18.0.1:34850 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:41936 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:57254 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:58272 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:53230 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:47896 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:42996 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:39244 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:55642 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:59068 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:43134 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     172.18.0.1:36038 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:41376 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:48374 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:51270 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:50496 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:54826 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:38444 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:58124 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:59206 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:50584 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     172.18.0.1:60598 - "POST /send HTTP/1.1" 422 Unprocessable Entity
+guidora_notifications   | INFO:     172.18.0.1:60602 - "GET /preferences/verify_1758467363 HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     172.18.0.1:60608 - "GET /history/verify_1758467363 HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     172.18.0.1:60614 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     172.18.0.1:60620 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:47522 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:35810 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:58672 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:58390 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:50178 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:38914 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:42852 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:41896 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     172.18.0.1:52804 - "POST /questions/generate HTTP/1.1" 404 Not Found
+guidora_ai_guidance     | INFO:     127.0.0.1:38424 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:33742 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:55770 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:34752 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:57122 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:46002 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:47874 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:57972 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:34090 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:53656 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:51456 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:34038 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:37498 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:59088 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:49788 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     172.18.0.1:35536 - "POST /activity/log HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:38942 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     172.18.0.1:52806 - "POST /session/start HTTP/1.1" 404 Not Found
+guidora_career_atlas    | INFO:     127.0.0.1:46386 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     172.18.0.1:52818 - "POST /feedback/submit HTTP/1.1" 404 Not Found
+guidora_career_atlas    | INFO:     127.0.0.1:38320 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:42616 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:57616 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:45588 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:48280 - "GET /health HTTP/1.1" 200 OK
+guidora_career_atlas    | INFO:     127.0.0.1:50820 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     172.18.0.1:52822 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     172.18.0.1:52828 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:45662 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     172.18.0.1:35548 - "GET /activity/user/verify_1758467363 HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:55898 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     172.18.0.1:35558 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:51922 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:56440 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:45774 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:54456 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:52792 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:42776 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:51582 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:38488 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:51508 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:52294 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:48218 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:49128 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:33810 - "GET /health HTTP/1.1" 200 OK
+guidora_redis           | 1:M 21 Sep 2025 14:14:32.505 * RDB age 6525 seconds
+guidora_ai_guidance     | INFO:     127.0.0.1:42390 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:60676 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:36984 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:43460 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:45716 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:41392 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:33732 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:44118 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:60726 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:34252 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:33760 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:37678 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:39916 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:37980 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:54236 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     172.18.0.1:35562 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:49472 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:37930 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:34890 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:55058 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:35462 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:36840 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:35652 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:41946 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:39748 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:54750 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     172.18.0.1:49000 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:41296 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:53850 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:38694 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:36270 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:56052 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:56902 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     172.18.0.1:34606 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:43286 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:39164 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:43302 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:46010 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:36758 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:44662 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:60114 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:49412 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:34332 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:57126 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:38818 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:34352 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:46240 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:53744 - "GET /health HTTP/1.1" 200 OK
+guidora_redis           | 1:M 21 Sep 2025 14:14:32.505 * RDB memory usage when created 0.83 Mb
+guidora_mock_interview  | INFO:     127.0.0.1:43176 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:43970 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:49156 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:45958 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:41184 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:59846 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:48044 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:42486 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:59286 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:50844 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:42634 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:35496 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:48024 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:52846 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:37828 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:41190 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:53666 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:35980 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:42648 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:33344 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:57088 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:56252 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:57996 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:44566 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:49144 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:55042 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:34476 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:54702 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:43570 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:42406 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:59760 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:37392 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:37766 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:36370 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:47818 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:35814 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:48910 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:56288 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:51974 - "GET /health HTTP/1.1" 200 OK
+guidora_redis           | 1:M 21 Sep 2025 14:14:32.505 * RDB is base AOF
+guidora_user_service    | INFO:     127.0.0.1:52626 - "GET /health HTTP/1.1" 200 OK
+guidora_redis           | 1:M 21 Sep 2025 14:14:32.505 * Done loading RDB, keys loaded: 0, keys expired: 0.
+guidora_mock_interview  | INFO:     127.0.0.1:38548 - "GET /health HTTP/1.1" 200 OK
+guidora_redis           | 1:M 21 Sep 2025 14:14:32.505 * DB loaded from base file appendonly.aof.1.base.rdb: 0.000 seconds
+guidora_mock_interview  | INFO:     127.0.0.1:43302 - "GET /health HTTP/1.1" 200 OK
+guidora_redis           | 1:M 21 Sep 2025 14:14:32.505 * DB loaded from append only file: 0.000 seconds
+guidora_mock_interview  | INFO:     127.0.0.1:59716 - "GET /health HTTP/1.1" 200 OK
+guidora_redis           | 1:M 21 Sep 2025 14:14:32.505 * Opening AOF incr file appendonly.aof.1.incr.aof on server start
+guidora_mock_interview  | INFO:     127.0.0.1:48354 - "GET /health HTTP/1.1" 200 OK
+guidora_redis           | 1:M 21 Sep 2025 14:14:32.505 * Ready to accept connections tcp
+guidora_simulation      | INFO:     127.0.0.1:54606 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:49182 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:49954 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:39780 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:54462 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:34998 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:46398 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:41990 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:36866 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:39450 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:57854 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:58356 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:60456 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:46960 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:51566 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:42148 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:37284 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:46818 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:48966 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:38304 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:43736 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:51138 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:54808 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:46022 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:43222 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:35296 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:57392 - "GET /health HTTP/1.1" 200 OK
+guidora_mock_interview  | INFO:     127.0.0.1:36848 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:41536 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:54616 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:42232 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:51180 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:39086 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:39020 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:36382 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:36068 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     172.18.0.1:50048 - "POST /analyze-resume HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     172.18.0.1:45198 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     172.18.0.1:43326 - "POST /generate-portfolio HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:38420 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:35836 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:50446 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:38616 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:44988 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:38092 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:58630 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:57438 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:48152 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:45820 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     172.18.0.1:50056 - "POST /create-persona HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:34110 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     172.18.0.1:50062 - "POST /psychometric-assessment HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:42638 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     172.18.0.1:50070 - "POST /generate-roadmap HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:59750 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:33624 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:55518 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:59854 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:50636 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:54098 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:40050 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:59688 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:48800 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:54670 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:43972 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:47194 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:53666 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:52904 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:46004 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:44546 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:41774 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:57892 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:50694 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:57154 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:35362 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:40460 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:37162 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:56196 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:39486 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:58752 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:33002 - "GET /health HTTP/1.1" 200 OK
+guidora_news_feeds      | INFO:     127.0.0.1:57460 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     172.18.0.1:50086 - "POST /github/analyze HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     172.18.0.1:50098 - "POST /linkedin/optimize HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     172.18.0.1:50102 - "POST /career/match HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     172.18.0.1:50104 - "POST /skills/gap-analysis HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     172.18.0.1:50118 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:40102 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:55650 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:38868 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     172.18.0.1:50128 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:46288 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:43704 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:47516 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:47694 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:54406 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:34086 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:42486 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:38684 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:43380 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:33310 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:37256 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:42650 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:59182 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:58822 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:34696 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:44560 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:57526 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:47022 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:49284 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:52594 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:42278 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:41874 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:37254 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:33406 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:47096 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:52942 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:34450 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:40818 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:59188 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:52414 - "GET /health HTTP/1.1" 200 OK
+guidora_user_service    | INFO:     127.0.0.1:44168 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:47834 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:33378 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:58032 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:37740 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:59512 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:47916 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:58564 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     172.18.0.1:43330 - "GET /templates HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:54050 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     172.18.0.1:43340 - "POST /export HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     172.18.0.1:43348 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:53182 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:50882 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:48692 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:38470 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:60728 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:49900 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     172.18.0.1:47122 - "POST /simulate HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:56528 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     172.18.0.1:43352 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:41200 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:41968 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:46886 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:50258 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:52904 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:55136 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:41402 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:57846 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:51228 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:50018 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:50400 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:55496 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:46042 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:42234 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:43592 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:33288 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:60972 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:34312 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:39906 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:59370 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:48628 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:49468 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:52864 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:40322 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:49460 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:36652 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:38892 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:57620 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:43482 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:40204 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:57462 - "GET /health HTTP/1.1" 200 OK
+guidora_notifications   | INFO:     127.0.0.1:46496 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     172.18.0.1:47132 - "POST /risk/analyze HTTP/1.1" 404 Not Found
+guidora_simulation      | INFO:     172.18.0.1:47140 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     172.18.0.1:47150 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:40036 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:43220 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:36972 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:34706 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:49814 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:48112 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:56950 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:32912 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:47048 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:36684 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:48074 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:48324 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:34704 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:57062 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:59452 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:43196 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:53780 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:50452 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:40992 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:59686 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:42410 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:59532 - "GET /health HTTP/1.1" 200 OK
+guidora_ai_guidance     | INFO:     127.0.0.1:33038 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:38188 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:57220 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:52754 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:56262 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:44772 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:53266 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:34572 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:48470 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:41570 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:39056 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:55972 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:52964 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:37308 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:33010 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:43322 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:55388 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:34474 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:56534 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:46748 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:48268 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:56616 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:33770 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:58018 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:39306 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:53920 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:49054 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:36094 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:49584 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:50656 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:58006 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:33408 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:52036 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:44862 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:34726 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:45996 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:41356 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:54852 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:34400 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:34414 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:36802 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:45904 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:58084 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:36216 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:37750 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:36108 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:51412 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:35730 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:42308 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:45836 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:36524 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:44686 - "GET /health HTTP/1.1" 200 OK
+guidora_portfolio       | INFO:     127.0.0.1:52178 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:36022 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:60746 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:41000 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:45764 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:60556 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:39172 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:42934 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:59730 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:52946 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:54694 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:38342 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:36376 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:44508 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:45602 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:52032 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:36140 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:41118 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:46510 - "GET /health HTTP/1.1" 200 OK
+guidora_simulation      | INFO:     127.0.0.1:42060 - "GET /health HTTP/1.1" 200 OK
+
+💻 SYSTEM INFORMATION:
+======================
+Docker version:
+Docker version 28.4.0, build d8eb465f86
+
+Docker Compose version:
+Docker Compose version 2.39.4
+
+System resources:
+Filesystem      Size  Used Avail Use% Mounted on
+dev             7.6G     0  7.6G   0% /dev
+run             7.7G  3.2M  7.7G   1% /run
+efivarfs        192K  170K   18K  91% /sys/firmware/efi/efivars
+/dev/nvme0n1p6  575G  103G  443G  19% /
+tmpfs           7.7G  150M  7.6G   2% /dev/shm
+tmpfs           7.7G  112M  7.6G   2% /tmp
+/dev/nvme0n1p5 1022M  365M  658M  36% /boot
+tmpfs           1.0M     0  1.0M   0% /run/credentials/getty@tty3.service
+tmpfs           1.6G   30M  1.6G   2% /run/user/1000
+tmpfs           1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       8.6Gi       2.1Gi       826Mi       5.7Gi       6.7Gi
+Swap:          4.0Gi       2.2Gi       1.8Gi

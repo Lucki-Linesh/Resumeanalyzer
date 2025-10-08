@@ -1,0 +1,232 @@
+version: '3.8'
+
+services:
+  # REDIS - FOUNDATION
+  redis:
+    image: redis:7.2-alpine
+    container_name: guidora_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    networks:
+      - guidora_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # USER SERVICE - AUTHENTICATION HUB  
+  user-service:
+    build:
+      context: ./backend/services/user-service
+      dockerfile: Dockerfile
+    container_name: guidora_user_service
+    restart: unless-stopped
+    ports:
+      - "${USER_SERVICE_PORT}:${USER_SERVICE_PORT}"
+    env_file:
+      - .env
+    volumes:
+      - ./backend/configs/keys:/app/keys:ro
+      - ./backend/services/user-service/logs:/app/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - guidora_network
+
+  # AI GUIDANCE SERVICE - FULL ENTERPRISE VERSION
+  ai-guidance:
+    build:
+      context: ./backend/services/ai-guidance
+      dockerfile: Dockerfile
+    container_name: guidora_ai_guidance
+    restart: unless-stopped
+    ports:
+      - "${AI_GUIDANCE_PORT}:${AI_GUIDANCE_PORT}"
+    env_file:
+      - .env
+    volumes:
+      - ./backend/configs/keys:/app/keys:ro
+      - ./backend/services/ai-guidance/logs:/app/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+      user-service:
+        condition: service_started
+    networks:
+      - guidora_network
+
+  # CAREER ATLAS SERVICE
+  career-atlas:
+    build:
+      context: ./backend/services/career-atlas-service
+      dockerfile: Dockerfile
+    container_name: guidora_career_atlas
+    restart: unless-stopped
+    ports:
+      - "${CAREER_ATLAS_PORT}:${CAREER_ATLAS_PORT}"
+    env_file:
+      - .env
+    volumes:
+      - ./backend/configs/keys:/app/keys:ro
+      - ./backend/services/career-atlas-service/logs:/app/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - guidora_network
+
+  # GAMIFICATION SERVICE
+  gamification:
+    build:
+      context: ./backend/services/gamification-service
+      dockerfile: Dockerfile
+    container_name: guidora_gamification
+    restart: unless-stopped
+    ports:
+      - "${GAMIFICATION_PORT}:${GAMIFICATION_PORT}"
+    env_file:
+      - .env
+    volumes:
+      - ./backend/services/gamification-service/logs:/app/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - guidora_network
+
+  # SIMULATION SERVICE
+  simulation-service:
+    build:
+      context: ./backend/services/simulation-service
+      dockerfile: Dockerfile
+    container_name: guidora_simulation
+    restart: unless-stopped
+    ports:
+      - "${SIMULATION_PORT}:${SIMULATION_PORT}"
+    env_file:
+      - .env
+    volumes:
+      - ./backend/services/simulation-service/logs:/app/logs
+    networks:
+      - guidora_network
+
+  # PORTFOLIO SERVICE
+  portfolio-service:
+    build:
+      context: ./backend/services/portfolio-service
+      dockerfile: Dockerfile
+    container_name: guidora_portfolio
+    restart: unless-stopped
+    ports:
+      - "${PORTFOLIO_PORT}:${PORTFOLIO_PORT}"
+    env_file:
+      - .env
+    volumes:
+      - ./backend/services/portfolio-service/logs:/app/logs
+    networks:
+      - guidora_network
+
+  # MOCK INTERVIEW SERVICE - NEW
+  mock-interview:
+    build:
+      context: ./backend/services/mock-interview
+      dockerfile: Dockerfile
+    container_name: guidora_mock_interview
+    restart: unless-stopped
+    ports:
+      - "5008:5008"
+    env_file:
+      - .env
+    volumes:
+      - ./backend/configs/keys:/app/keys:ro
+      - ./backend/services/mock-interview/logs:/app/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - guidora_network
+
+  # NOTIFICATION SERVICE - ENHANCED
+  notification-service:
+    build:
+      context: ./backend/services/notification-service
+      dockerfile: Dockerfile
+    container_name: guidora_notification
+    restart: unless-stopped
+    ports:
+      - "${NOTIFICATION_PORT}:${NOTIFICATION_PORT}"
+    env_file:
+      - .env
+    volumes:
+      - ./backend/services/notification-service/logs:/app/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - guidora_network
+
+  # API GATEWAY
+  api-gateway:
+    build:
+      context: ./backend/services/api-gateway
+      dockerfile: Dockerfile
+    container_name: guidora_api_gateway
+    restart: unless-stopped
+    ports:
+      - "${API_GATEWAY_PORT}:${API_GATEWAY_PORT}"
+    env_file:
+      - .env
+    environment:
+      - USER_SERVICE_URL=http://user-service:${USER_SERVICE_PORT}
+      - AI_GUIDANCE_URL=http://ai-guidance:${AI_GUIDANCE_PORT}
+      - CAREER_ATLAS_URL=http://career-atlas:${CAREER_ATLAS_PORT}
+      - GAMIFICATION_URL=http://gamification:${GAMIFICATION_PORT}
+      - SIMULATION_URL=http://simulation-service:${SIMULATION_PORT}
+      - PORTFOLIO_URL=http://portfolio-service:${PORTFOLIO_PORT}
+      - MOCK_INTERVIEW_URL=http://mock-interview:5008
+      - NOTIFICATION_URL=http://notification-service:${NOTIFICATION_PORT}
+    networks:
+      - guidora_network
+    volumes:
+      - ./backend/services/api-gateway/logs:/app/logs
+
+  # NEWS & FEEDS SERVICE - NEW
+  news-feeds-service:
+    build:
+      context: ./backend/services/news-feeds-service
+      dockerfile: Dockerfile
+    container_name: guidora_news_feeds
+    restart: unless-stopped
+    ports:
+      - "5010:5010"
+    env_file:
+      - .env
+    volumes:
+      - ./backend/configs/keys:/app/keys:ro
+      - ./backend/services/news-feeds-service/logs:/app/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - guidora_network
+
+
+
+volumes:
+  redis_data:
+
+networks:
+  guidora_network:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: guidora-br0
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+          gateway: 172.20.0.1

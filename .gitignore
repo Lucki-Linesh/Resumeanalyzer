@@ -1,48 +1,7 @@
-# Dependencies
-node_modules/
-__pycache__/
+.env
 *.pyc
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-logs/
-
-# Database
-dump.rdb
-*.db
-*.sqlite
-
-# Installers
-*.msi
-*.exe
-*.zip
-
-# Redis
-redis/
-start-*.bat
-
-# Build outputs
-build/
-dist/
-.next/
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Python
-venv/
-env/
-.venv/
+__pycache__/
+*.log
+backend/keys/*.json
+node_modules/
+backend/keys/*.json

@@ -1,0 +1,387 @@
+.
+├── all_docker_logs_20250921_210201.txt
+├── backend
+│   ├── configs
+│   │   ├── environments
+│   │   └── keys
+│   │       ├── Guidora-key.json
+│   │       └── Guidora-key.template.json
+│   ├── data
+│   │   └── demo
+│   ├── logs
+│   ├── README.md
+│   ├── seed_data.py
+│   └── services
+│       ├── ai-guidance
+│       │   ├── Dockerfile
+│       │   ├── logs
+│       │   ├── README.md
+│       │   ├── requirements.txt
+│       │   ├── src
+│       │   │   ├── api
+│       │   │   │   ├── endpoints.py
+│       │   │   │   └── __init__.py
+│       │   │   ├── core
+│       │   │   │   ├── authentication.py
+│       │   │   │   ├── config.py
+│       │   │   │   ├── genai_client.py
+│       │   │   │   └── __init__.py
+│       │   │   ├── db
+│       │   │   │   ├── client.py
+│       │   │   │   ├── crud.py
+│       │   │   │   └── __init__.py
+│       │   │   ├── __init__.py
+│       │   │   ├── main.py
+│       │   │   ├── models
+│       │   │   │   ├── __init__.py
+│       │   │   │   └── models.py
+│       │   │   ├── services
+│       │   │   │   ├── github_service.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── linkedin_service.py
+│       │   │   │   ├── persona_wizard.py
+│       │   │   │   ├── psychometric.py
+│       │   │   │   ├── resume_parser.py
+│       │   │   │   └── roadmap_builder.py
+│       │   │   └── utils
+│       │   │       ├── __init__.py
+│       │   │       └── logging.py
+│       │   ├── test_resume.pdf
+│       │   └── tests
+│       │       └── unit
+│       │           └── integration
+│       ├── api-gateway
+│       │   ├── Dockerfile
+│       │   ├── index.js
+│       │   ├── logs
+│       │   ├── package.json
+│       │   ├── package-lock.json
+│       │   ├── README.md
+│       │   ├── requirements.txt
+│       │   └── src
+│       │       ├── __init__.py
+│       │       └── main.py
+│       ├── career-atlas-service
+│       │   ├── Dockerfile
+│       │   ├── .dockerignore
+│       │   ├── logs
+│       │   ├── README.MD
+│       │   ├── requirements.txt
+│       │   ├── src
+│       │   │   ├── api
+│       │   │   │   ├── endpoints.py
+│       │   │   │   └── __init__.py
+│       │   │   ├── core
+│       │   │   │   ├── config.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   └── knowledge_engine.py
+│       │   │   ├── db
+│       │   │   │   ├── client.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   └── knowledge_crud.py
+│       │   │   ├── __init__.py
+│       │   │   ├── main.py
+│       │   │   ├── models
+│       │   │   │   ├── career_models.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   └── knowledge_models.py
+│       │   │   ├── services
+│       │   │   │   ├── career_analyzer.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── knowledge_graph.py
+│       │   │   │   └── skill_mapper.py
+│       │   │   └── utils
+│       │   │       ├── __init__.py
+│       │   │       └── logging.py
+│       │   └── tests
+│       │       ├── __init__.py
+│       │       ├── integration
+│       │       │   └── __init__.py
+│       │       └── unit
+│       │           └── __init__.py
+│       ├── gamification-service
+│       │   ├── Dockerfile
+│       │   ├── .dockerignore
+│       │   ├── logs
+│       │   ├── README.md
+│       │   ├── requirements.txt
+│       │   ├── src
+│       │   │   ├── api
+│       │   │   │   ├── achievements.py
+│       │   │   │   ├── challenges.py
+│       │   │   │   ├── endpoints.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   └── leaderboards.py
+│       │   │   ├── core
+│       │   │   │   ├── achievement_engine.py
+│       │   │   │   ├── config.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   └── points_engine.py
+│       │   │   ├── db
+│       │   │   │   ├── client.py
+│       │   │   │   ├── gamification_crud.py
+│       │   │   │   └── __init__.py
+│       │   │   ├── __init__.py
+│       │   │   ├── main.py
+│       │   │   ├── models
+│       │   │   │   ├── challenge_models.py
+│       │   │   │   ├── gamification_models.py
+│       │   │   │   └── __init__.py
+│       │   │   ├── services
+│       │   │   │   ├── achievement_service.py
+│       │   │   │   ├── challenge_manager.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── leaderboard_service.py
+│       │   │   │   ├── points_calculator.py
+│       │   │   │   └── progress_tracker.py
+│       │   │   └── utils
+│       │   │       ├── cache_manager.py
+│       │   │       ├── __init__.py
+│       │   │       └── notification_client.py
+│       │   └── tests
+│       │       ├── __init__.py
+│       │       ├── integration
+│       │       │   └── __init__.py
+│       │       └── unit
+│       │           └── __init__.py
+│       ├── mock-interview
+│       │   ├── Dockerfile
+│       │   ├── logs
+│       │   ├── README.md
+│       │   ├── requirements.txt
+│       │   └── src
+│       │       ├── api
+│       │       │   ├── __init__.py
+│       │       │   └── interview_api.py
+│       │       ├── core
+│       │       │   ├── config.py
+│       │       │   └── __init__.py
+│       │       ├── __init__.py
+│       │       ├── main.py
+│       │       ├── models
+│       │       │   ├── __init__.py
+│       │       │   └── interview_models.py
+│       │       ├── services
+│       │       │   ├── __init__.py
+│       │       │   └── voice_processor.py
+│       │       └── utils
+│       │           └── __init__.py
+│       ├── news-feeds-service
+│       │   ├── Dockerfile
+│       │   ├── logs
+│       │   ├── requirements.txt
+│       │   └── src
+│       │       ├── api
+│       │       │   ├── feeds_api.py
+│       │       │   └── __init__.py
+│       │       ├── __init__.py
+│       │       ├── main.py
+│       │       ├── models
+│       │       │   ├── feed_models.py
+│       │       │   └── __init__.py
+│       │       └── services
+│       │           ├── gemini_content_service.py
+│       │           ├── __init__.py
+│       │           └── news_aggregator.py
+│       ├── notification-service
+│       │   ├── Dockerfile
+│       │   ├── logs
+│       │   ├── requirements.txt
+│       │   └── src
+│       │       ├── __init__.py
+│       │       ├── main.py
+│       │       ├── models
+│       │       │   ├── __init__.py
+│       │       │   ├── notification_api.py
+│       │       │   └── notification_models.py
+│       │       └── services
+│       │           ├── email_service.py
+│       │           └── __init__.py
+│       ├── portfolio-service
+│       │   ├── Dockerfile
+│       │   ├── logs
+│       │   ├── requirements.txt
+│       │   ├── requiremnts.txt
+│       │   ├── src
+│       │   │   ├── api
+│       │   │   │   ├── endpoints.py
+│       │   │   │   └── __init__.py
+│       │   │   ├── content
+│       │   │   │   ├── content_generator.py
+│       │   │   │   └── __init__.py
+│       │   │   ├── core
+│       │   │   │   ├── config.py
+│       │   │   │   └── __init__.py
+│       │   │   ├── db
+│       │   │   │   ├── client.py
+│       │   │   │   └── __init__.py
+│       │   │   ├── exports
+│       │   │   │   └── __init__.py
+│       │   │   ├── __init__.py
+│       │   │   ├── integrations
+│       │   │   │   ├── __init__.py
+│       │   │   │   └── service_client.py
+│       │   │   ├── main.py
+│       │   │   ├── models.py
+│       │   │   ├── templates
+│       │   │   │   ├── generator.py
+│       │   │   │   └── __init__.py
+│       │   │   └── utils
+│       │   │       ├── __init__.py
+│       │   │       └── logging.py
+│       │   ├── static
+│       │   │   ├── assets
+│       │   │   └── templates
+│       │   └── tests
+│       │       ├── integration
+│       │       └── unit
+│       ├── simulation-service
+│       │   ├── Dockerfile
+│       │   ├── logs
+│       │   ├── requirements.txt
+│       │   ├── src
+│       │   │   ├── api
+│       │   │   │   ├── endpoints.py
+│       │   │   │   └── __init__.py
+│       │   │   ├── core
+│       │   │   │   ├── config.py
+│       │   │   │   └── __init__.py
+│       │   │   ├── db
+│       │   │   │   ├── client.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   └── simulation_crud.py
+│       │   │   ├── __init__.py
+│       │   │   ├── main.py
+│       │   │   ├── models
+│       │   │   │   ├── __init__.py
+│       │   │   │   └── simulation_models.py
+│       │   │   ├── services
+│       │   │   │   ├── career_path_simulator.py
+│       │   │   │   └── __init__.py
+│       │   │   └── utils
+│       │   │       ├── __init__.py
+│       │   │       └── logging.py
+│       │   └── tests
+│       │       ├── __init__.py
+│       │       ├── integration
+│       │       │   └── __init__.py
+│       │       └── unit
+│       │           └── __init__.py
+│       └── user-service
+│           ├── Dockerfile
+│           ├── logs
+│           ├── requirements.txt
+│           ├── simple_test.py
+│           ├── src
+│           │   ├── api
+│           │   │   ├── activity.py
+│           │   │   ├── auth.py
+│           │   │   ├── __init__.py
+│           │   │   └── users.py
+│           │   ├── core
+│           │   │   ├── config.py
+│           │   │   ├── database.py
+│           │   │   ├── __init__.py
+│           │   │   └── security.py
+│           │   ├── db
+│           │   │   ├── indices.py
+│           │   │   └── __init__.py
+│           │   ├── __init__.py
+│           │   ├── jobs
+│           │   │   ├── __init__.py
+│           │   │   └── scheduler.py
+│           │   ├── main.py
+│           │   ├── middleware
+│           │   │   ├── activity_tracker.py
+│           │   │   └── __init__.py
+│           │   ├── models
+│           │   │   ├── activity.py
+│           │   │   ├── __init__.py
+│           │   │   └── user.py
+│           │   ├── services
+│           │   │   ├── analytics.py
+│           │   │   └── __init__.py
+│           │   └── utils
+│           │       ├── __init__.py
+│           │       └── logging.py
+│           ├── tests
+│           │   └── test_auth.py
+│           └── test_services.py
+├── complete_project_structure.txt
+├── docker-compose-ultimate.yml
+├── docker-compose-ultimate.yml.backup
+├── frontend
+│   ├── .backup
+│   │   ├── package.json
+│   │   └── src
+│   │       ├── App.css
+│   │       ├── App.js
+│   │       ├── components
+│   │       │   ├── ai
+│   │       │   ├── career
+│   │       │   ├── common
+│   │       │   ├── dashboard
+│   │       │   ├── gamification
+│   │       │   ├── interview
+│   │       │   ├── Layout.js
+│   │       │   └── portfolio
+│   │       ├── context
+│   │       ├── hooks
+│   │       ├── index.html
+│   │       ├── index.js
+│   │       ├── pages
+│   │       │   ├── AIGuidance.js
+│   │       │   ├── CareerAtlas.js
+│   │       │   ├── Dashboard.js
+│   │       │   ├── Gamification.js
+│   │       │   ├── InterviewPrep.js
+│   │       │   ├── Portfolio.js
+│   │       │   └── Profile.js
+│   │       ├── services
+│   │       │   └── api.js
+│   │       └── utils
+│   ├── Dockerfile
+│   ├── .frontend-lock
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── postcss.config.js
+│   ├── public
+│   │   ├── assets
+│   │   │   ├── icons
+│   │   │   └── images
+│   │   └── index.html
+│   ├── src
+│   │   ├── App.css
+│   │   ├── App.js
+│   │   ├── components
+│   │   │   ├── ai
+│   │   │   ├── career
+│   │   │   ├── common
+│   │   │   ├── dashboard
+│   │   │   ├── gamification
+│   │   │   ├── interview
+│   │   │   ├── Layout.js
+│   │   │   └── portfolio
+│   │   ├── context
+│   │   │   └── AuthContext.js
+│   │   ├── hooks
+│   │   ├── index.html
+│   │   ├── index.js
+│   │   ├── pages
+│   │   │   ├── AIGuidance.js
+│   │   │   ├── CareerAtlas.js
+│   │   │   ├── Dashboard.js
+│   │   │   ├── Gamification.js
+│   │   │   ├── InterviewPrep.js
+│   │   │   ├── Portfolio.js
+│   │   │   └── Profile.js
+│   │   ├── services
+│   │   │   └── api.js
+│   │   └── utils
+│   └── tailwind.config.js
+├── .gitignore
+├── mega_codebase_analysis.txt
+├── test_results
+└── test_resume.pdf
+
+143 directories, 242 files
